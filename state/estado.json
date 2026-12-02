@@ -1,8 +1,8 @@
 {
   "inicializado": true,
   "ultimo_update_id": 189480853,
-  "fallos_seguidos": 0,
-  "ultimo_error": null,
+  "fallos_seguidos": 1,
+  "ultimo_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.todoshowcase.com/\", waiting until \"domcontentloaded\"\n",
   "ultima_corrida_ok": "2026-12-02",
   "peliculas": {
     "5305": {
