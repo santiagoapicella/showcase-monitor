@@ -39,7 +39,6 @@ import time
 import unicodedata
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
 from zoneinfo import ZoneInfo
 
 import requests
@@ -58,7 +57,7 @@ RUTA_SEGUIDAS = RAIZ / "state" / "seguidas.json"
 RUTA_SUCURSALES = RAIZ / "state" / "sucursales.json"
 
 URL_CARTELERA = "https://www.todoshowcase.com/"
-URL_PELICULA = "https://entradas.todoshowcase.com/showcase/pelicula?filmid={}"
+URL_PELICULA = "https://www.todoshowcase.com/pelicula/{}"
 URL_POSTER = "https://static.voyalcine.net/Uploads/i{}.jpg"
 
 ZONA = ZoneInfo("America/Argentina/Buenos_Aires")
@@ -89,7 +88,7 @@ CONFIG_POR_DEFECTO = {
     "complejos": ["Norcenter"],
     "pausa_entre_paginas_seg": [2, 5],
     "reintentos": 3,
-    "minimo_peliculas_esperadas": 5,
+    "minimo_peliculas_esperadas": 3,
     "avisar_tras_fallos_seguidos": 3,
     "dias_a_conservar_fechas_pasadas": 7,
     # Películas de la cartelera que se revisan además en cada corrida (rotando),
@@ -128,14 +127,9 @@ def ahora_iso():
 
 
 def extraer_filmid(url):
-    """Devuelve el filmid de un link (descarta _gl, _ga, house_id y todo lo demás)."""
-    try:
-        valores = parse_qs(urlparse(url).query).get("filmid")
-    except ValueError:
-        return None
-    if valores and valores[0].strip().isdigit():
-        return valores[0].strip()
-    return None
+    """'https://www.todoshowcase.com/pelicula/6079/duna-parte-tres' -> '6079'."""
+    m = re.search(r"/pelicula/(\d+)(?:[/?#]|$)", url or "")
+    return m.group(1) if m else None
 
 
 def url_limpia(filmid):
@@ -188,10 +182,14 @@ def recortar(texto, largo):
 
 
 def normalizar_horario(horario):
-    """La web marca las funciones de madrugada con 'N ' adelante (ej. 'N 00:30')."""
+    """Las funciones de madrugada (antes de las 6) son de la noche del día indicado.
+    La API puede marcarlas con 'N ' adelante (ej. 'N 00:30')."""
     horario = limpiar_espacios(horario)
-    if horario.startswith("N "):
-        return horario[2:] + " (trasnoche)"
+    marcada = horario.startswith("N ")
+    if marcada:
+        horario = horario[2:]
+    if marcada or re.match(r"0?[0-5]:", horario):
+        return horario + " (trasnoche)"
     return horario
 
 
@@ -393,60 +391,78 @@ class Contexto:
 
 # Junta todos los links a películas de la cartelera, con el título y las
 # etiquetas (ESTRENO, IMAX, ANTICIPADA...) de la tarjeta donde están.
-JS_CARTELERA = """
-() => Array.from(document.querySelectorAll("a[href*='filmid=']")).map(a => {
-  const caja = a.closest(".boxfilm");
-  const etiquetas = caja
-    ? Array.from(caja.querySelectorAll(".tag-container > *")).map(e => e.textContent.trim()).filter(Boolean)
-    : [];
-  const tituloCaja = caja ? ((caja.querySelector(".titulo-pelicula") || {}).textContent || "").trim() : "";
-  return { href: a.href, texto: (a.textContent || "").trim(), etiquetas, tituloCaja };
+#
+# Diseño de la web desde diciembre de 2026: cada tarjeta es
+#   <a class="tarjeta" href="/pelicula/6079/duna-parte-tres">
+#     <span class="etiqueta">IMAX</span> ... <span class="tarjeta-titulo">Duna: parte tres</span>
+SELECTOR_PELICULA = "a[href*='/pelicula/']"
+JS_CARTELERA = r"""
+() => Array.from(document.querySelectorAll("a[href*='/pelicula/']")).map(a => {
+  const titulo = a.querySelector(".tarjeta-titulo");
+  return {
+    href: a.href,
+    titulo: titulo ? titulo.textContent.trim() : "",
+    etiquetas: Array.from(a.querySelectorAll(".etiqueta")).map(e => e.textContent.trim()).filter(Boolean),
+  };
 })
 """
 
-# "Ya cargó": hay solapas de días, o apareció el cartel de "no se encontraron funciones".
-JS_FUNCIONES_CARGADAS = """
-() => {
-  const err = document.querySelector('#op_error');
-  const errVisible = err && getComputedStyle(err).display !== 'none';
-  return document.querySelectorAll('button.op_day').length > 0 || errVisible;
-}
-"""
+# Se ejecuta en la página de una película. Pide sus funciones a la API interna
+# del cine; si la API falla, las lee de la página misma, día por día.
+JS_LEER_PELICULA = r"""
+async (filmid) => {
+  const enPelicula = location.pathname.startsWith(`/pelicula/${filmid}`);
+  const h1 = document.querySelector("h1");
+  const res = { enPelicula, nombre: enPelicula && h1 ? h1.textContent.trim() : "",
+                datos: null, errorApi: "", respaldo: null };
+  try {
+    const r = await fetch(`https://api.voyalcine.net/films/${filmid}/tree/showcase`,
+                          { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error("la API respondió " + r.status);
+    const datos = await r.json();
+    if (!datos || !("days" in datos)) throw new Error("la API respondió algo inesperado");
+    res.datos = datos;
+    return res;
+  } catch (e) {
+    res.errorApi = String(e);
+  }
 
-# Lee complejos / formatos / horarios de la solapa que está seleccionada.
-JS_LEER_COMPLEJOS = """
-() => {
-  const res = [];
-  const cont = document.querySelector('#op_cinemas');
-  if (!cont) return res;
-  let complejo = null;
-  for (const el of cont.children) {
-    if (el.tagName === 'H3') { complejo = el.textContent.trim(); continue; }
-    if (!complejo) continue;
-    let formato = '';
-    for (const hijo of el.children) {
-      if (hijo.classList.contains('op_format')) {
-        formato = hijo.textContent.trim();
-      } else if (hijo.classList.contains('op_perfs')) {
-        const botones = Array.from(hijo.querySelectorAll('button'));
-        const horarios = botones.map(
-          b => (b.classList.contains('op_perf_am') ? 'N ' : '') + b.textContent.trim());
-        // El id de la sucursal está en onclick="SelectPerformance(438086, 13, '87312A')".
-        const m = botones.length
-          ? (botones[0].getAttribute('onclick') || '').match(/SelectPerformance\\(\\s*\\d+\\s*,\\s*(\\d+)/)
-          : null;
-        res.push({ complejo, complejoId: m ? m[1] : '', formato, horarios });
+  // Respaldo. Sin la sección de horarios no se puede saber si hay funciones.
+  if (!enPelicula || !document.querySelector("#horarios")) return res;
+  // Número de cine en los links /cine/N -> id de sucursal en la API.
+  const CINES = { 1: "18", 2: "11", 3: "13", 4: "15", 5: "12", 6: "14", 7: "16", 17: "17" };
+  const links = {};
+  for (const a of document.querySelectorAll(".selector-dias a[href*='dia=']")) {
+    links[new URL(a.href).searchParams.get("dia")] = a.href;
+  }
+  res.respaldo = [];
+  for (const [dia, href] of Object.entries(links)) {
+    const r = await fetch(href, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`el día ${dia} respondió ${r.status}`);
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+    // Confirmar que mostró el día pedido (si no, repetiría los horarios de hoy).
+    const activo = doc.querySelector(".selector-dias a.activo");
+    if (!activo || !(activo.getAttribute("href") || "").includes(dia)) {
+      throw new Error(`la página no mostró el día ${dia}`);
+    }
+    for (const li of doc.querySelectorAll(".horarios-cines > li")) {
+      const cine = li.querySelector("h3 a");
+      const m = ((cine && cine.getAttribute("href")) || "").match(/\/cine\/(\d+)/);
+      for (const f of li.querySelectorAll(".formato")) {
+        const nombre = f.querySelector(".formato-nombre");
+        res.respaldo.push({
+          dia,
+          complejo: cine ? cine.textContent.trim() : "",
+          complejoId: m ? (CINES[m[1]] || "") : "",
+          formato: nombre ? nombre.textContent.trim() : "",
+          horarios: Array.from(f.querySelectorAll(".horas > *"))
+            .map(x => (x.textContent.match(/\d{1,2}:\d{2}/) || [""])[0]).filter(Boolean),
+        });
       }
     }
+    await new Promise(ok => setTimeout(ok, 700));  // ser cortés con el servidor
   }
   return res;
-}
-"""
-
-JS_DIA_SELECCIONADO = """
-(dia) => {
-  const b = document.querySelector(`button.op_day[value='${dia}']`);
-  return !!b && b.classList.contains('op_day_selected');
 }
 """
 
@@ -490,7 +506,7 @@ def leer_cartelera(navegador):
     page = navegador.new_page()
     try:
         page.goto(URL_CARTELERA, wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_selector("a[href*='filmid=']", state="attached", timeout=30000)
+        page.wait_for_selector(SELECTOR_PELICULA, state="attached", timeout=30000)
         page.wait_for_timeout(2500)  # el pop-up suele aparecer un instante después
         cerrar_popups(page)
         # La portada puede ir cargando películas de a poco: se baja hasta el final
@@ -499,7 +515,7 @@ def leer_cartelera(navegador):
         for _ in range(8):
             page.mouse.wheel(0, 20000)
             page.wait_for_timeout(1500)
-            cantidad = page.locator("a[href*='filmid=']").count()
+            cantidad = page.locator(SELECTOR_PELICULA).count()
             if cantidad == anterior:
                 break
             anterior = cantidad
@@ -512,9 +528,8 @@ def leer_cartelera(navegador):
         filmid = extraer_filmid(item.get("href", ""))
         if not filmid:
             continue
-        p = peliculas.setdefault(filmid, {"titulos_caja": [], "variantes": [], "etiquetas": []})
-        agregar_unico(p["titulos_caja"], limpiar_espacios(item.get("tituloCaja")))
-        agregar_unico(p["variantes"], limpiar_espacios(item.get("texto")))
+        p = peliculas.setdefault(filmid, {"variantes": [], "etiquetas": []})
+        agregar_unico(p["variantes"], limpiar_espacios(item.get("titulo")))
         for etiqueta in item.get("etiquetas") or []:
             agregar_unico(p["etiquetas"], limpiar_espacios(etiqueta).upper())
 
@@ -522,11 +537,9 @@ def leer_cartelera(navegador):
     for filmid, p in peliculas.items():
         # Puede quedar vacío si la película solo aparece como imagen (carrusel,
         # pop-up). En ese caso se conserva el título que ya se conocía.
-        titulo = (p["titulos_caja"] or p["variantes"] or [""])[0]
-        variantes = p["variantes"][:]
-        for t in p["titulos_caja"]:
-            agregar_unico(variantes, t)
-        resultado[filmid] = {"titulo": titulo, "variantes": variantes, "etiquetas": sorted(p["etiquetas"])}
+        titulo = (p["variantes"] or [""])[0]
+        resultado[filmid] = {"titulo": titulo, "variantes": p["variantes"],
+                             "etiquetas": sorted(p["etiquetas"])}
     return resultado
 
 
@@ -535,58 +548,31 @@ def leer_funciones(navegador, filmid):
     Abre la página de la película y devuelve
     {"nombre_web": str, "funciones": {"2026-10-15": [{"complejo", "formato", "horarios"}, ...]}}
 
-    Método principal: mientras la página carga, ella misma pide sus funciones
-    a un servicio interno (api.voyalcine.net/films/<id>/tree/...) y con esos
-    datos dibuja las solapas. Playwright "escucha" esa respuesta y la usa
-    directamente: son exactamente los mismos datos que muestran las solapas.
-    Respaldo: si no se pudo capturar, recorre las solapas una por una.
+    Método principal: el servicio interno del cine (api.voyalcine.net), que
+    trae de una vez todos los días, sucursales, formatos y horarios.
+    Respaldo: si ese servicio falla, se leen los horarios de la página de la
+    película, día por día.
+    Si la película ya salió de la web, su página redirige a la portada; el
+    servicio interno igual responde (sin funciones).
     """
     page = navegador.new_page()
-    respuestas = []
-
-    def capturar(respuesta):
-        url = respuesta.url
-        if "voyalcine.net" in url and f"/{filmid}/" in url and "/tree" in url:
-            respuestas.append(respuesta)
-
-    page.on("response", capturar)
     try:
         page.goto(url_limpia(filmid), wait_until="domcontentloaded", timeout=60000)
-        page.wait_for_function(JS_FUNCIONES_CARGADAS, timeout=40000)  # fin del "cargando funciones..."
-        page.wait_for_timeout(800)
-        cerrar_popups(page)
-
-        nombre_web = ""
-        try:
-            nombre_web = limpiar_espacios(page.locator("h2.name").first.text_content(timeout=3000))
-        except Exception:  # noqa: BLE001
-            pass
-
-        datos, hubo_error_api = None, False
-        for r in respuestas:
-            if r.ok:
-                try:
-                    datos = r.json()
-                    break
-                except Exception:  # noqa: BLE001
-                    continue
-            else:
-                hubo_error_api = True
-
-        # Ojo: una película sin funciones viene con "days" vacío o null; es válido.
-        if isinstance(datos, dict) and "days" in datos:
-            funciones = normalizar_datos_api(datos)
-            nombre_web = nombre_web or limpiar_espacios(datos.get("name"))
-        elif page.locator("button.op_day").count() > 0:
-            log.info("   No capturé los datos directos; leo las solapas una por una.")
-            funciones = leer_solapas(page)
-        elif hubo_error_api:
-            raise ErrorScraping("la página dice 'sin funciones' pero el servidor respondió con error")
-        else:
-            funciones = {}  # la página dice "No se encontraron funciones"
-        return {"nombre_web": nombre_web, "funciones": funciones}
+        leido = page.evaluate(JS_LEER_PELICULA, str(filmid))
     finally:
         page.close()
+
+    nombre_web = limpiar_espacios(leido.get("nombre"))
+    datos = leido.get("datos")
+    # Ojo: una película sin funciones viene con "days" vacío o null; es válido.
+    if datos is not None:
+        nombre_web = nombre_web or limpiar_espacios(datos.get("name"))
+        return {"nombre_web": nombre_web, "funciones": normalizar_datos_api(datos)}
+
+    if leido.get("respaldo") is None:
+        raise ErrorScraping(f"no pude leer las funciones ({leido.get('errorApi')})")
+    log.info("   Falló el servicio de funciones (%s); leí la página día por día.", leido.get("errorApi"))
+    return {"nombre_web": nombre_web, "funciones": normalizar_respaldo(leido["respaldo"])}
 
 
 def normalizar_datos_api(datos):
@@ -611,31 +597,18 @@ def normalizar_datos_api(datos):
     return funciones
 
 
-def leer_solapas(page):
-    """Respaldo: hace clic en cada solapa de día y lee sus horarios."""
-    # Se usa el atributo value="2026-10-15" del botón, no el texto ("Hoy",
-    # "Jue 15/10"), así no importa qué solapa esté resaltada o parpadeando.
-    dias = page.eval_on_selector_all("button.op_day", "els => els.map(e => e.value)")
+def normalizar_respaldo(bloques):
+    """Pasa lo leído de la página (método de respaldo) al mismo formato que la API."""
     funciones = {}
-    for dia in dias:
-        if not PATRON_FECHA.match(dia or ""):
+    for b in bloques:
+        if not PATRON_FECHA.match(b.get("dia") or "") or not b.get("horarios"):
             continue
-        cerrar_popups(page)
-        page.click(f"button.op_day[value='{dia}']", timeout=10000)
-        page.wait_for_function(JS_DIA_SELECCIONADO, arg=dia, timeout=15000)
-        page.wait_for_timeout(600)
-        entradas = []
-        for bloque in page.evaluate(JS_LEER_COMPLEJOS):
-            horarios = [normalizar_horario(h) for h in bloque["horarios"]]
-            horarios = [h for h in horarios if h]
-            if horarios:
-                entradas.append({"complejo": limpiar_espacios(bloque["complejo"]),
-                                 "complejo_id": str(bloque.get("complejoId") or ""),
-                                 "formato": limpiar_espacios(bloque["formato"]),
-                                 "horarios": horarios})
-        if entradas:
-            funciones[dia] = entradas
-        page.wait_for_timeout(random.randint(400, 900))
+        funciones.setdefault(b["dia"], []).append({
+            "complejo": limpiar_espacios(b.get("complejo")) or "?",
+            "complejo_id": b.get("complejoId") or "",
+            "formato": limpiar_espacios(b.get("formato")),
+            "horarios": [normalizar_horario(h) for h in b["horarios"]],
+        })
     return funciones
 
 
