@@ -21,7 +21,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7416,
+      "ausencias": 7417,
       "lecturas_vacias": 0
     },
     "5845": {
@@ -40,7 +40,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7410,
+      "ausencias": 7411,
       "lecturas_vacias": 0
     },
     "5875-imax": {
@@ -61,7 +61,7 @@
       "tandas": {},
       "ultima_tanda": 0,
       "fechas_actuales": {},
-      "ausencias": 1583,
+      "ausencias": 1584,
       "lecturas_vacias": 0,
       "funciones": {
         "2026-10-31": [
@@ -132,7 +132,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1583,
+      "ausencias": 1584,
       "lecturas_vacias": 0
     },
     "5914": {
@@ -151,7 +151,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7373,
+      "ausencias": 7374,
       "lecturas_vacias": 0
     },
     "5927": {
@@ -186,7 +186,7 @@
           "2026-11-11"
         ]
       },
-      "ausencias": 6370,
+      "ausencias": 6371,
       "lecturas_vacias": 0
     },
     "5929": {
@@ -205,7 +205,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7404,
+      "ausencias": 7405,
       "lecturas_vacias": 0
     },
     "5934": {
@@ -223,7 +223,7 @@
       "esperando_primeras_fechas": false,
       "rebasar": false,
       "confirmar_seguimiento": false,
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "5955": {
       "filmid": "5955",
@@ -240,7 +240,7 @@
       "esperando_primeras_fechas": false,
       "rebasar": false,
       "confirmar_seguimiento": false,
-      "ausencias": 7373,
+      "ausencias": 7374,
       "fechas_actuales": {},
       "lecturas_vacias": 0
     },
@@ -260,7 +260,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4341,
+      "ausencias": 4342,
       "lecturas_vacias": 0
     },
     "6016": {
@@ -279,7 +279,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 9468,
+      "ausencias": 9469,
       "lecturas_vacias": 0
     },
     "6017": {
@@ -298,7 +298,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 8462,
+      "ausencias": 8463,
       "lecturas_vacias": 0
     },
     "6028": {
@@ -314,7 +314,7 @@
       "esperando_primeras_fechas": true,
       "rebasar": false,
       "confirmar_seguimiento": false,
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6060-imax": {
       "filmid": "6060",
@@ -332,7 +332,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4326,
+      "ausencias": 4327,
       "lecturas_vacias": 0
     },
     "6060": {
@@ -351,7 +351,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4326,
+      "ausencias": 4327,
       "lecturas_vacias": 0
     },
     "6076-imax": {
@@ -370,7 +370,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6076": {
       "filmid": "6076",
@@ -388,7 +388,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6079-imax": {
       "filmid": "6079",
@@ -837,7 +837,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4359,
+      "ausencias": 4360,
       "lecturas_vacias": 0
     },
     "6083": {
@@ -856,7 +856,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1401,
+      "ausencias": 1402,
       "lecturas_vacias": 0
     },
     "6101-imax": {
@@ -875,7 +875,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4307,
+      "ausencias": 4308,
       "lecturas_vacias": 0
     },
     "6101": {
@@ -894,7 +894,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4307,
+      "ausencias": 4308,
       "lecturas_vacias": 0
     },
     "6102": {
@@ -1107,7 +1107,7 @@
         ]
       },
       "fechas_actuales": {},
-      "ausencias": 4307,
+      "ausencias": 4308,
       "lecturas_vacias": 0
     },
     "6111": {
@@ -1123,7 +1123,7 @@
       "esperando_primeras_fechas": false,
       "rebasar": false,
       "confirmar_seguimiento": false,
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6112": {
       "filmid": "6112",
@@ -1140,7 +1140,7 @@
       "esperando_primeras_fechas": false,
       "rebasar": false,
       "confirmar_seguimiento": false,
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6114": {
       "filmid": "6114",
@@ -1165,7 +1165,7 @@
           "2026-10-21"
         ]
       },
-      "ausencias": 9506,
+      "ausencias": 9507,
       "lecturas_vacias": 0
     },
     "6137": {
@@ -1315,7 +1315,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4310,
+      "ausencias": 4311,
       "lecturas_vacias": 0
     },
     "6155": {
@@ -1333,7 +1333,7 @@
       "esperando_primeras_fechas": false,
       "rebasar": false,
       "confirmar_seguimiento": false,
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6156": {
       "filmid": "6156",
@@ -1351,7 +1351,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 5333,
+      "ausencias": 5334,
       "lecturas_vacias": 0
     },
     "6157": {
@@ -1374,7 +1374,7 @@
           "2026-10-28"
         ]
       },
-      "ausencias": 8431,
+      "ausencias": 8432,
       "lecturas_vacias": 0
     },
     "6158": {
@@ -1393,7 +1393,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 8446,
+      "ausencias": 8447,
       "lecturas_vacias": 0
     },
     "6159": {
@@ -1412,7 +1412,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7422,
+      "ausencias": 7423,
       "lecturas_vacias": 0
     },
     "6169": {
@@ -1433,7 +1433,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6170": {
       "filmid": "6170",
@@ -1472,7 +1472,7 @@
           "2026-10-19"
         ]
       },
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6171": {
       "filmid": "6171",
@@ -1508,7 +1508,7 @@
           "2026-10-20"
         ]
       },
-      "ausencias": 9616
+      "ausencias": 9617
     },
     "6172": {
       "filmid": "6172",
@@ -1547,7 +1547,7 @@
           "2026-10-21"
         ]
       },
-      "ausencias": 9475,
+      "ausencias": 9476,
       "lecturas_vacias": 0
     },
     "6177-imax": {
@@ -1656,7 +1656,7 @@
       },
       "tandas": {},
       "ultima_tanda": 0,
-      "ausencias": 6386,
+      "ausencias": 6387,
       "lecturas_vacias": 0
     },
     "6177": {
@@ -1675,7 +1675,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6386,
+      "ausencias": 6387,
       "lecturas_vacias": 0
     },
     "6191": {
@@ -1694,7 +1694,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 5476,
+      "ausencias": 5477,
       "lecturas_vacias": 0
     },
     "6192": {
@@ -1740,7 +1740,7 @@
           "2026-10-21"
         ]
       },
-      "ausencias": 9452,
+      "ausencias": 9453,
       "lecturas_vacias": 0
     },
     "6193": {
@@ -1759,7 +1759,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 9452,
+      "ausencias": 9453,
       "lecturas_vacias": 0
     },
     "6194": {
@@ -1778,7 +1778,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6413,
+      "ausencias": 6414,
       "lecturas_vacias": 0
     },
     "6195": {
@@ -1797,7 +1797,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7419,
+      "ausencias": 7420,
       "lecturas_vacias": 0
     },
     "6203": {
@@ -1816,7 +1816,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6367,
+      "ausencias": 6368,
       "lecturas_vacias": 0
     },
     "6209": {
@@ -1895,7 +1895,7 @@
           "2026-11-25"
         ]
       },
-      "ausencias": 4307,
+      "ausencias": 4308,
       "lecturas_vacias": 0
     },
     "6214": {
@@ -1914,7 +1914,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7745,
+      "ausencias": 7746,
       "lecturas_vacias": 0
     },
     "6220": {
@@ -1937,7 +1937,7 @@
           "2026-11-11"
         ]
       },
-      "ausencias": 6364,
+      "ausencias": 6365,
       "lecturas_vacias": 0
     },
     "6221": {
@@ -1966,7 +1966,7 @@
           "2026-10-28"
         ]
       },
-      "ausencias": 8409,
+      "ausencias": 8410,
       "lecturas_vacias": 0
     },
     "6222": {
@@ -1985,7 +1985,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 8412,
+      "ausencias": 8413,
       "lecturas_vacias": 0
     },
     "6223": {
@@ -2011,7 +2011,7 @@
           "2026-10-28"
         ]
       },
-      "ausencias": 8428,
+      "ausencias": 8429,
       "lecturas_vacias": 0
     },
     "6224": {
@@ -2030,7 +2030,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 8456,
+      "ausencias": 8457,
       "lecturas_vacias": 0
     },
     "6225": {
@@ -2049,7 +2049,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7373,
+      "ausencias": 7374,
       "lecturas_vacias": 0
     },
     "6234-imax": {
@@ -2068,7 +2068,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4307,
+      "ausencias": 4308,
       "lecturas_vacias": 0
     },
     "6234": {
@@ -2087,7 +2087,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4307,
+      "ausencias": 4308,
       "lecturas_vacias": 0
     },
     "6235-imax": {
@@ -2110,7 +2110,7 @@
           "2026-11-04"
         ]
       },
-      "ausencias": 7391,
+      "ausencias": 7392,
       "lecturas_vacias": 0
     },
     "6236": {
@@ -2129,7 +2129,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6424,
+      "ausencias": 6425,
       "lecturas_vacias": 0
     },
     "6250": {
@@ -2148,7 +2148,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 3332,
+      "ausencias": 3333,
       "lecturas_vacias": 0,
       "funciones": {
         "2026-10-29": [
@@ -2335,7 +2335,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6410,
+      "ausencias": 6411,
       "lecturas_vacias": 0
     },
     "6252": {
@@ -2354,7 +2354,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1401,
+      "ausencias": 1402,
       "lecturas_vacias": 0
     },
     "6253": {
@@ -2373,7 +2373,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7373,
+      "ausencias": 7374,
       "lecturas_vacias": 0
     },
     "6254": {
@@ -2392,7 +2392,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7388,
+      "ausencias": 7389,
       "lecturas_vacias": 0
     },
     "6255": {
@@ -2411,7 +2411,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4319,
+      "ausencias": 4320,
       "lecturas_vacias": 0
     },
     "6256": {
@@ -2430,7 +2430,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7373,
+      "ausencias": 7374,
       "lecturas_vacias": 0
     },
     "6257": {
@@ -2449,7 +2449,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 7385,
+      "ausencias": 7386,
       "lecturas_vacias": 0
     },
     "6275": {
@@ -2507,7 +2507,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6367,
+      "ausencias": 6368,
       "lecturas_vacias": 0
     },
     "6277": {
@@ -2526,7 +2526,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6386,
+      "ausencias": 6387,
       "lecturas_vacias": 0
     },
     "6278": {
@@ -2545,7 +2545,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 6367,
+      "ausencias": 6368,
       "lecturas_vacias": 0
     },
     "6291-imax": {
@@ -2852,7 +2852,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1404,
+      "ausencias": 1405,
       "lecturas_vacias": 0
     },
     "6296": {
@@ -2871,7 +2871,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4310,
+      "ausencias": 4311,
       "lecturas_vacias": 0
     },
     "6297": {
@@ -2890,7 +2890,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 652,
+      "ausencias": 653,
       "lecturas_vacias": 0
     },
     "6298": {
@@ -2909,7 +2909,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 5333,
+      "ausencias": 5334,
       "lecturas_vacias": 0
     },
     "6299": {
@@ -2935,7 +2935,7 @@
           "2026-11-18"
         ]
       },
-      "ausencias": 5349,
+      "ausencias": 5350,
       "lecturas_vacias": 0
     },
     "6300": {
@@ -2954,7 +2954,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 5372,
+      "ausencias": 5373,
       "lecturas_vacias": 0
     },
     "6301": {
@@ -2977,7 +2977,7 @@
           "2026-11-18"
         ]
       },
-      "ausencias": 5349,
+      "ausencias": 5350,
       "lecturas_vacias": 0
     },
     "6302": {
@@ -2996,7 +2996,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 5333,
+      "ausencias": 5334,
       "lecturas_vacias": 0
     },
     "6323-imax": {
@@ -3019,7 +3019,7 @@
           "2026-12-09"
         ]
       },
-      "ausencias": 2267,
+      "ausencias": 2268,
       "lecturas_vacias": 0
     },
     "6325": {
@@ -3181,7 +3181,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4307,
+      "ausencias": 4308,
       "lecturas_vacias": 0
     },
     "6331": {
@@ -3200,7 +3200,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4326,
+      "ausencias": 4327,
       "lecturas_vacias": 0
     },
     "6332": {
@@ -3223,7 +3223,7 @@
           "2026-11-25"
         ]
       },
-      "ausencias": 4329,
+      "ausencias": 4330,
       "lecturas_vacias": 0
     },
     "6333": {
@@ -3242,7 +3242,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4335,
+      "ausencias": 4336,
       "lecturas_vacias": 0
     },
     "6334": {
@@ -3261,7 +3261,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 4310,
+      "ausencias": 4311,
       "lecturas_vacias": 0
     },
     "6341": {
@@ -3524,7 +3524,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 3281,
+      "ausencias": 3282,
       "lecturas_vacias": 0
     },
     "6349": {
@@ -3543,7 +3543,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 3299,
+      "ausencias": 3300,
       "lecturas_vacias": 0
     },
     "6350": {
@@ -3562,7 +3562,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 3332,
+      "ausencias": 3333,
       "lecturas_vacias": 0
     },
     "6360": {
@@ -3581,7 +3581,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 2174,
+      "ausencias": 2175,
       "lecturas_vacias": 0
     },
     "6361": {
@@ -3600,7 +3600,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1401,
+      "ausencias": 1402,
       "lecturas_vacias": 0
     },
     "6362-imax": {
@@ -3621,7 +3621,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1565,
+      "ausencias": 1566,
       "lecturas_vacias": 0,
       "funciones": {},
       "tandas": {},
@@ -3645,7 +3645,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1565,
+      "ausencias": 1566,
       "lecturas_vacias": 0
     },
     "6363-imax": {
@@ -3666,7 +3666,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1544,
+      "ausencias": 1545,
       "lecturas_vacias": 0,
       "funciones": {},
       "tandas": {},
@@ -3690,7 +3690,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1544,
+      "ausencias": 1545,
       "lecturas_vacias": 0
     },
     "6382": {
@@ -3709,7 +3709,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1418,
+      "ausencias": 1419,
       "lecturas_vacias": 0
     },
     "6383": {
@@ -3728,7 +3728,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1401,
+      "ausencias": 1402,
       "lecturas_vacias": 0
     },
     "6384": {
@@ -3747,7 +3747,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1434,
+      "ausencias": 1435,
       "lecturas_vacias": 0
     },
     "6385": {
@@ -3766,7 +3766,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 2282,
+      "ausencias": 2283,
       "lecturas_vacias": 0
     },
     "6386": {
@@ -3785,7 +3785,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1424,
+      "ausencias": 1425,
       "lecturas_vacias": 0
     },
     "6387": {
@@ -3808,7 +3808,7 @@
           "2026-12-09"
         ]
       },
-      "ausencias": 2288,
+      "ausencias": 2289,
       "lecturas_vacias": 0
     },
     "6388": {
@@ -3827,7 +3827,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1413,
+      "ausencias": 1414,
       "lecturas_vacias": 0
     },
     "6405": {
@@ -3846,7 +3846,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1272,
+      "ausencias": 1273,
       "lecturas_vacias": 0
     },
     "6406": {
@@ -3865,7 +3865,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1401,
+      "ausencias": 1402,
       "lecturas_vacias": 0
     },
     "6408": {
@@ -3884,7 +3884,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1407,
+      "ausencias": 1408,
       "lecturas_vacias": 0
     },
     "6409": {
@@ -3903,7 +3903,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1401,
+      "ausencias": 1402,
       "lecturas_vacias": 0
     },
     "6411": {
@@ -3922,7 +3922,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1404,
+      "ausencias": 1405,
       "lecturas_vacias": 0
     },
     "6412": {
@@ -3941,7 +3941,7 @@
       "rebasar": false,
       "confirmar_seguimiento": false,
       "fechas_actuales": {},
-      "ausencias": 1401,
+      "ausencias": 1402,
       "lecturas_vacias": 0
     },
     "6420": {
@@ -4108,11 +4108,11 @@
     "5914": "2026-11-04T23:11:28-03:00",
     "5929": "2026-11-04T18:11:18-03:00",
     "6257": "2026-11-04T21:11:33-03:00",
-    "6275": "2026-12-27T00:02:07-03:00",
+    "6275": "2026-12-27T00:12:06-03:00",
     "6276": "2026-11-11T22:41:27-03:00",
     "6278": "2026-11-11T22:41:31-03:00",
     "6277": "2026-11-11T19:41:44-03:00",
-    "6291": "2026-12-27T00:01:51-03:00",
+    "6291": "2026-12-27T00:11:44-03:00",
     "6295": "2026-12-15T22:41:26-03:00",
     "6296": "2026-11-25T22:41:42-03:00",
     "6297": "2026-12-22T14:44:38-03:00",
@@ -4122,16 +4122,16 @@
     "6300": "2026-11-18T16:11:43-03:00",
     "6301": "2026-11-18T19:32:33-03:00",
     "6323": "2026-12-09T22:22:15-03:00",
-    "6325": "2026-12-27T00:02:00-03:00",
+    "6325": "2026-12-27T00:11:57-03:00",
     "6331": "2026-11-25T20:11:50-03:00",
     "6332": "2026-11-25T18:52:45-03:00",
     "6333": "2026-11-25T18:41:49-03:00",
     "6330": "2026-11-25T23:12:00-03:00",
     "6334": "2026-11-25T22:41:50-03:00",
-    "6079": "2026-12-27T00:01:43-03:00",
-    "6137": "2026-12-26T23:56:10-03:00",
-    "6341": "2026-12-27T00:02:05-03:00",
-    "6326": "2026-12-27T00:01:48-03:00",
+    "6079": "2026-12-27T00:11:37-03:00",
+    "6137": "2026-12-27T00:11:49-03:00",
+    "6341": "2026-12-27T00:12:01-03:00",
+    "6326": "2026-12-27T00:11:41-03:00",
     "6347": "2026-12-27T00:02:10-03:00",
     "6350": "2026-12-02T15:11:39-03:00",
     "6348": "2026-12-02T23:41:39-03:00",
@@ -4153,7 +4153,7 @@
     "6409": "2026-12-15T23:32:10-03:00",
     "6411": "2026-12-15T22:41:44-03:00",
     "6412": "2026-12-15T23:32:14-03:00",
-    "6420": "2026-12-27T00:01:55-03:00"
+    "6420": "2026-12-27T00:11:52-03:00"
   },
   "panel": {
     "enviado": true,
